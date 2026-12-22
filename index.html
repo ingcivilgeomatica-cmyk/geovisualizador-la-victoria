@@ -17,7 +17,7 @@
         }
         </style>
         <title>La Victoria · Geovisualizador urbano del cantón Las Lajas</title>
-        <meta name="description" content="Mapa interactivo y modelo 3D de un sector urbano de La Victoria, cantón Las Lajas, El Oro: uso del suelo, anegamiento, población, vías, relieve y servicios.">
+        <meta name="description" content="Mapa interactivo y modelo 3D de la zona urbana de La Victoria, cantón Las Lajas, El Oro: uso del suelo, anegamiento, población, vías, relieve y servicios.">
         <meta name="author" content="Chica Cordova Olvin Paul; Jativa Sarango Andres Alexander">
         <link rel="icon" href="vista/utmach.png">
         <link rel="stylesheet" href="vista/letra.css">
@@ -33,7 +33,7 @@
 <div id="volver"><button>Volver a la portada</button></div><div class="riel"><button id="planta" aria-pressed="false" title="Vista en planta" aria-label="Vista en planta"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 11h9V4M13 20v-5h7"/></svg></button><button id="nube" aria-pressed="false" title="Nube de puntos" aria-label="Nube de puntos"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6h.01M12 5h.01M18 7h.01M5 12h.01M11 11h.01M17 13h.01M7 18h.01M13 17h.01M19 19h.01" stroke-width="3.4"/></svg></button><button id="nom" aria-pressed="true" title="Nombres" aria-label="Nombres"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.3"/></svg></button><hr><button id="mas" title="Acercar" aria-label="Acercar"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="menos" title="Alejar" aria-label="Alejar"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="ini" title="Vista inicial" aria-label="Vista inicial"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11.500 12 5l8 6.500M6.500 10v9h11v-9"/></svg></button></div>
 <section id="dos" aria-label="Mapa 2D"><div class="panel" id="capas"><div class="cab"><b>Capas</b><button id="cierra">Ocultar<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><h3>Pintar los lotes por</h3><div id="pin"></div><h3>Mostrar</h3><div id="mos"></div></div>
 <div id="cont"><div id="map"></div><div class="fl" style="left:12px;top:12px"><button class="red" id="abrecapas" aria-label="Capas" title="Capas" aria-controls="capas" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button><div class="seg" id="fondo"><button data-f="claro" aria-pressed="true">Claro</button><button data-f="foto" aria-pressed="false">Satélite</button></div></div>
-<div class="fl" style="right:12px;top:12px;flex-direction:column"><button class="red" data-z="1" aria-label="Acercar" title="Acercar"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="red" data-z="-1" aria-label="Alejar" title="Alejar"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="red" id="todo" aria-label="Ver todo el sector" title="Ver todo el sector"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="red" id="regla" aria-pressed="false" aria-label="Medir distancia" title="Medir distancia"><svg class="ic" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM7 12l2.500 2.500M10.500 8.500 13 11M14 5l2.500 2.500"/></svg></button></div>
+<div class="fl" style="right:12px;top:12px;flex-direction:column"><button class="red" data-z="1" aria-label="Acercar" title="Acercar"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="red" data-z="-1" aria-label="Alejar" title="Alejar"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="red" id="todo" aria-label="Ver el sector de detalle" title="Ver el sector de detalle"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="red" id="regla" aria-pressed="false" aria-label="Medir distancia" title="Medir distancia"><svg class="ic" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM7 12l2.500 2.500M10.500 8.500 13 11M14 5l2.500 2.500"/></svg></button></div>
 <button class="red" id="abreley" aria-label="Leyenda" title="Leyenda" aria-controls="ley2" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M5 6h.01M5 12h.01M5 18h.01" stroke-width="4"/></svg></button><div class="fl" id="ley2"></div><div class="fl" id="pie"><span id="xy"></span><svg width="30" height="42" viewBox="0 0 30 42" aria-label="Norte"><path d="m15 14 9 25-9-6-9 6z" fill="#0F2415"/><text x="15" y="11" text-anchor="middle" font-weight="700" font-size="13" fill="#0F2415">N</text></svg></div></div>
 <div id="info"><div class="tabs" role="tablist"><button role="tab" data-t="res" aria-selected="true">Resumen</button><button role="tab" data-t="lote" aria-selected="false">Lote</button><button role="tab" data-t="tabla" aria-selected="false">Tabla</button><button id="pliega" aria-label="Ocultar el panel" title="Ocultar el panel" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div><div id="hoja"></div></div></section>
 </div>
@@ -41,7 +41,7 @@
 <dl><div><dt>Autores</dt><dd>Chica Cordova Olvin Paul, analista geoespacial (Rol A)<br>Jativa Sarango Andres Alexander, cartógrafo web (Rol B)</dd></div>
 <div><dt>Docente</dt><dd>Dr. Carlos E. Sánchez-Mendieta</dd></div>
 <div><dt>Asignatura</dt><dd>Geomática, proyecto integrador. Ingeniería Civil, Universidad Técnica de Machala, 2026</dd></div>
-<div><dt>Levantamiento</dt><dd>Parcelas, vías, equipamientos y zonas de anegamiento: equipo del proyecto</dd></div>
+<div><dt>Levantamiento</dt><dd>Parcelas, vías, equipamientos, zonas de anegamiento y calles inundadas el 4 de diciembre de 2026: equipo del proyecto</dd></div>
 <div><dt>Población</dt><dd>INEC, Censo 2022 por sector censal, repartido según los edificios. Es una estimación.</dd></div>
 <div><dt>Edificios</dt><dd>Microsoft (2026) y colaboradores de OpenStreetMap</dd></div>
 <div><dt>Terreno</dt><dd>ANADEM, 30 m</dd></div>
@@ -69,6 +69,8 @@
         <script src="data/Radiosdeservicio_9.js"></script>
         <script src="data/Limitedelsector_10.js"></script>
         <script src="data/Equipamientos_11.js"></script>
+        <script src="data/Zonainundable_12.js"></script>
+        <script src="data/Zonageneral_13.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:21, minZoom:12
@@ -987,6 +989,100 @@
         });
         bounds_group.addLayer(layer_Equipamientos_11);
         map.addLayer(layer_Equipamientos_11);
+        function pop_Zonainundable_12(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">Zona</th>\
+                        <td>' + (feature.properties['descripcion'] !== null ? autolinker.link(String(feature.properties['descripcion']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Calles principales</th>\
+                        <td>' + (feature.properties['calles'] !== null ? autolinker.link(String(feature.properties['calles']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Calles inundadas</th>\
+                        <td>' + (feature.properties['t_largo'] !== null ? autolinker.link(String(feature.properties['t_largo']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Superficie</th>\
+                        <td>' + (feature.properties['t_area'] !== null ? autolinker.link(String(feature.properties['t_area']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Zonainundable_12_0() {
+            return {
+                pane: 'pane_Zonainundable_12',
+                opacity: 1,
+                color: 'rgba(31,42,122,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(31,42,122,0.5019607843137255)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Zonainundable_12');
+        map.getPane('pane_Zonainundable_12').style.zIndex = 412;
+        map.getPane('pane_Zonainundable_12').style['mix-blend-mode'] = 'normal';
+        var layer_Zonainundable_12 = new L.geoJson(json_Zonainundable_12, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Zonainundable_12',
+            layerName: 'layer_Zonainundable_12',
+            pane: 'pane_Zonainundable_12',
+            onEachFeature: pop_Zonainundable_12,
+            style: style_Zonainundable_12_0,
+        });
+        bounds_group.addLayer(layer_Zonainundable_12);
+        map.addLayer(layer_Zonainundable_12);
+        function pop_Zonageneral_13(feature, layer) {
+            var popupContent = '<table>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Zonageneral_13_0() {
+            return {
+                pane: 'pane_Zonageneral_13',
+                opacity: 1,
+                color: 'rgba(15,36,21,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 3.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(15,36,21,0.0)',
+                interactive: false,
+            }
+        }
+        map.createPane('pane_Zonageneral_13');
+        map.getPane('pane_Zonageneral_13').style.zIndex = 413;
+        map.getPane('pane_Zonageneral_13').style['mix-blend-mode'] = 'normal';
+        var layer_Zonageneral_13 = new L.geoJson(json_Zonageneral_13, {
+            attribution: '',
+            interactive: false,
+            dataVar: 'json_Zonageneral_13',
+            layerName: 'layer_Zonageneral_13',
+            pane: 'pane_Zonageneral_13',
+            onEachFeature: pop_Zonageneral_13,
+            style: style_Zonageneral_13_0,
+        });
+        bounds_group.addLayer(layer_Zonageneral_13);
+        map.addLayer(layer_Zonageneral_13);
         setBounds();
         </script>        
         <script src="vista/datos.js"></script>

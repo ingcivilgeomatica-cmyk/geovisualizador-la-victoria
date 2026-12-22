@@ -2,11 +2,11 @@
 const num = (v, d = 0) => Number(v).toFixed(d).replace('.', ','), I = D.ind, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LOTE = Object.fromEntries(D.lotes.features.map(f => [f.properties.id_lote, f.properties]));
 const PRED = Object.fromEntries(D.parcelas.features.map(f => [f.properties.cod_predio, {...f.properties, ...LOTE[f.properties.cod_predio]}]));
-const CLASE = {Alta: 'Alto', Media: 'Medio', Baja: 'Bajo'}, hab = k => I[`Riesgo ${k}: habitantes`], POB = I.poblacion.central;
+const CLASE = {Alta: 'Alto', Media: 'Medio', Baja: 'Bajo'}, hab = k => I[`Riesgo ${k}: habitantes`], POB = I.poblacion.central, Z = I.zona;
 const rango = n => D.pal.hab.find(h => n >= h[0] && n < h[1]), enRango = h => D.lotes.features.filter(f => rango(f.properties.n_habitantes) === h);
 const TEMAS = {
   uso: {n: 'Uso del suelo', dato: `${num(I.uso.Residencial[1], 2)} ha`, frase: `de suelo residencial. El suelo vacante ocupa ${num(I.uso['Suelo vacante'][1], 2)} ha más.`, u: 'ha', dec: 2, barras: Object.entries(I.uso).map(([k, v]) => [k, D.pal.uso[k], v[1]])},
-  riesgo: {n: 'Anegamiento', dato: `${hab('Media')} de ${POB}`, frase: 'habitantes viven en lotes a 25 m o menos de una zona que se anega.', u: 'hab', dec: 0, barras: ['Alta', 'Media', 'Baja'].map(k => [`Riesgo ${CLASE[k].toLowerCase()}`, D.pal.riesgo[k], hab(k), `${I[`Riesgo ${k}: lotes`]} lotes`])},
+  riesgo: {n: 'Anegamiento', dato: `${hab('Media')} de ${POB}`, frase: 'habitantes viven en lotes a 25 m o menos de una zona que se anega o de las calles que inundó el río.', u: 'hab', dec: 0, barras: ['Alta', 'Media', 'Baja'].map(k => [`Riesgo ${CLASE[k].toLowerCase()}`, D.pal.riesgo[k], hab(k), `${I[`Riesgo ${k}: lotes`]} lotes`])},
   poblacion: {n: 'Población', dato: `${POB}`, frase: `habitantes estimados, entre ${I.poblacion.bajo} y ${I.poblacion.alto} según el método.`, u: 'lotes', dec: 0, barras: D.pal.hab.map(h => [h[2] === 'Sin habitantes' ? h[2] : h[2] + ' hab', h[3], enRango(h).length])},
   vias: {n: 'Vías', dato: `${num(I['Vía dentro de zonas de anegamiento'])} m`, frase: `de los ${I.vias_m} m de vías están dentro de zonas de anegamiento.`, u: 'm', dec: 0, barras: Object.entries(D.pal.estado).map(([k, c]) => [k, c, I.estado[k] || 0])},
   relieve: {n: 'Relieve', dato: `${num(I['Cota máxima del terreno'] - I['Cota mínima del terreno'], 1)} m`, frase: `de desnivel. El terreno va de ${num(I['Cota mínima del terreno'], 1)} a ${num(I['Cota máxima del terreno'], 1)} msnm.`, u: 'ha', dec: 2, barras: D.altitud.features.map(f => [f.properties.rango + ' msnm', D.pal.altitud[f.properties.rango], f.properties.area_ha])},
